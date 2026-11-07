@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>复习考试 · 智学引擎</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/review.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <a class="back" href="/">⌂ 首页</a>
+    <div class="title">🔄 开始复习 <span class="tsub">巩固记忆，查漏补缺</span></div>
+  </header>
+
+  <!-- 1. 就绪 -->
+  <section id="stReady" class="card">
+    <div class="ready-meta">每场最多 20 题 · 语音作答 · AI 判分 · 结束后按回忆表现评分</div>
+    <button class="btn primary big" id="btnStart">开始考试</button>
+    <div class="ready-tip">每题用 <b>语音作答</b> · AI 判分 · 结束后按回忆表现评分</div>
+  </section>
+
+  <!-- 2. 考试: 单题 + 实时录音 -->
+  <section id="stExam" class="card hidden">
+    <div class="exam-head">
+      <span class="qidx" id="qIdx">1 / 5</span>
+      <div class="qbar"><i id="qBar"></i></div>
+    </div>
+    <div class="question" id="qText"></div>
+    <button class="btn ghost" id="btnQSay">🔊 播放题目</button>
+    <div class="rec-area">
+      <div class="mic-col">
+        <button class="mic" id="micBtn" title="开始/停止语音识别">
+          <span class="mic-ring"></span>
+          <span class="mic-ico">🎙️</span>
+        </button>
+        <span class="mic-t" id="micLabel">点击开始作答</span>
+      </div>
+      <div class="rec-right">
+        <div class="live-txt hidden" id="liveTxt"></div>
+        <div class="rec-time hidden" id="recTime">00:00</div>
+      </div>
+    </div>
+    <div class="exam-actions">
+      <button class="btn ghost" id="btnSkip">跳过本题</button>
+    </div>
+    <div class="rate-panel hidden" id="ratePanel">
+      <div class="rp-t">回忆表现? — 判对按此档计入 FSRS, 判错自动按 Again</div>
+      <div class="r-rate" id="rateBtns"></div>
+    </div>
+    <div class="exam-tip" id="examTip">浏览器实时识别 (需 Chrome/Edge) · ≤60s 自动提交 · 静音自动续听 · 全部答完后 AI 统一阅卷</div>
+  </section>
+
+  <!-- 3. 结果: 逐题详情 + FSRS 评分 -->
+  <section id="stResult" class="hidden">
+    <div class="result-head">
+      <div class="rt">考试完成 🎉</div>
+      <div class="rs" id="resultSummary">AI 统一阅卷中…</div>
+      <div class="pbar"><i id="judgeBar"></i></div>
+    </div>
+    <div id="resultList"></div>
+    <div class="done-row">
+      <button class="btn primary big" id="btnDone">完成复习, 回首页</button>
+    </div>
+  </section>
+
+  <div class="foot-hint" id="footHint"></div>
+</div>
+<script src="/static/review.js"></script>
+</body>
+</html>

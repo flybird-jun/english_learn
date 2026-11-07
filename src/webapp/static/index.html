@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智学引擎 · 学习，让未来更有可能</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/home.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="i-home"><path d="M3 11l9-7 9 7v8a2 2 0 0 1-2 2h-4v-6h-6v6H5a2 2 0 0 1-2-2z"/></g>
+    <g id="i-book"><path d="M12 5.5C10.2 4.2 7.8 3.5 5 3.5v14c2.8 0 5.2.7 7 2 1.8-1.3 4.2-2 7-2v-14c-2.8 0-5.2.7-7 2z"/><path d="M12 5.5v14"/></g>
+    <g id="i-mistake"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8.5 9h7M8.5 13h4"/><path d="M13 15.5l4.5 3M17.5 15.5l-4.5 3"/></g>
+    <g id="i-chart"><path d="M5 20v-8M11 20V5M17 20v-5"/><path d="M3 20h18"/></g>
+    <g id="i-graph"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="11" cy="17" r="2.2"/><path d="M7 7.8l3 7M16.4 8.6l-4 6.5M8.2 6h7.6"/></g>
+    <g id="i-gear"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9L19 19M19 5l-2.1 2.1M7.1 16.9L5 19"/></g>
+    <g id="i-cal"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></g>
+    <g id="i-flame"><path d="M12 21.5c4 0 6.8-2.6 6.8-6.2 0-2.8-1.9-4.7-3.4-6.6C13.9 6.6 13 4.6 12 2.5c-1 2.1-1.9 4.1-3.4 6.2C7.1 10.6 5.2 12.5 5.2 15.3c0 3.6 2.8 6.2 6.8 6.2z"/></g>
+    <g id="i-refresh"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 3.5v5h-5"/></g>
+    <g id="i-trend"><path d="M3.5 17.5l5-6 4 3 7.5-9"/><path d="M3.5 20.5h17"/></g>
+    <g id="i-clock"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2.5"/></g>
+    <g id="i-play"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M10.2 9l4.6 3-4.6 3z"/></g>
+    <g id="i-planet"><circle cx="12" cy="12" r="5.2"/><path d="M4.2 16.8C2.5 15.9 1.9 14.8 2.3 13.8c.9-2.2 6.7-4.9 12.9-6 4.2-.7 6.9-.3 7.3 1 .3 1-1.3 2.4-4.2 3.7"/><path d="M6 18.9c2.7.9 7.2.2 11.3-1.5"/></g>
+    <g id="i-check"><circle cx="12" cy="12" r="8.5" fill="currentColor" stroke="none" opacity=".9"/><path d="M8.2 12.3l2.6 2.6 5-5.4" stroke="#1e1040" stroke-width="2"/></g>
+    <g id="i-circle"><circle cx="12" cy="12" r="7.5"/></g>
+  </defs>
+</svg>
+<div class="shell">
+  <!-- 顶栏: 左占位(与侧栏同宽) + 居中标题 + 右侧状态 -->
+  <header class="topbar">
+    <div class="top-left"></div>
+    <div class="head-c">
+      <div class="head-t">学习，让未来更有可能</div>
+      <div class="head-s">AI 为你定制的专属学习方案</div>
+    </div>
+    <div class="head-r">
+      <div class="today-chip"><svg class="ico"><use href="#i-cal"/></svg><span id="todayChipText">今日复习 0 次</span></div>
+      <i class="head-sep"></i>
+      <div class="avatar"><img src="/picture/avatar.jpg" alt="头像"></div>
+      <span class="caret">▾</span>
+    </div>
+  </header>
+
+  <div class="frame">
+    <!-- 侧栏: 星球 logo + 导航胶囊 + 底部标语 -->
+    <aside class="side">
+      <div class="side-logo">
+        <span class="logo-badge"><img src="/picture/logo.png" alt="logo"></span>
+        <div class="logo-t">智学引擎<small>AI 智能学习平台</small></div>
+      </div>
+      <nav class="nav">
+        <a class="nav-item active" href="/"><svg class="ico"><use href="#i-home"/></svg>首页</a>
+        <a class="nav-item" href="/study"><svg class="ico"><use href="#i-play"/></svg>我的学习</a>
+        <a class="nav-item" data-todo><svg class="ico"><use href="#i-mistake"/></svg>错题本</a>
+        <a class="nav-item" data-todo><svg class="ico"><use href="#i-chart"/></svg>学习报告</a>
+        <a class="nav-item" data-todo><svg class="ico"><use href="#i-graph"/></svg>知识图谱</a>
+        <a class="nav-item" data-todo><svg class="ico"><use href="#i-gear"/></svg>设置</a>
+      </nav>
+      <div class="side-foot">持续学习<br>遇见更好的自己!</div>
+    </aside>
+
+    <!-- 主区 -->
+    <main class="main">
+      <!-- hero: 问候 / 大脑主视觉 / 双行动卡(横向) -->
+      <section class="hero">
+        <div class="hello">
+          <div class="hi">你好，学习者!</div>
+          <div class="sub">今日也要加油哦~ ✦</div>
+          <div class="streak" id="streakBadge"><svg class="ico"><use href="#i-flame"/></svg><span id="streakText">连续学习 0 天</span><i class="chev">›</i></div>
+        </div>
+        <div class="brain-wrap">
+          <img id="brainImg" class="brain-img" src="/picture/brain.png" alt="">
+          <canvas id="brainFx" width="520" height="400"></canvas>
+        </div>
+        <div class="acts">
+          <a class="act-card blue" href="/study">
+            <div class="act-ico"><svg class="ico"><use href="#i-book"/></svg></div>
+            <div class="act-txt"><div class="act-t">开始学习</div>
+            <div class="act-s">探索知识，提升自我</div></div>
+            <div class="act-go">→</div>
+          </a>
+          <a class="act-card purple" href="/review">
+            <div class="act-ico"><svg class="ico"><use href="#i-refresh"/></svg></div>
+            <div class="act-txt"><div class="act-t">开始复习</div>
+            <div class="act-s">巩固记忆，查漏补缺</div></div>
+            <div class="act-go">→</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 进度总览 + 趋势 -->
+      <section class="row">
+        <div class="panel">
+          <div class="p-head"><span class="p-ico"><svg class="ico"><use href="#i-chart"/></svg></span>学习进度总览
+            <a class="p-more" href="/study">查看详情 <i>→</i></a>
+          </div>
+          <div class="prog">
+            <div class="ring-wrap">
+              <svg id="ringSvg" viewBox="0 0 120 120">
+                <defs>
+                  <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#3b82f6"/>
+                    <stop offset="100%" stop-color="#67e8f9"/>
+                  </linearGradient>
+                </defs>
+                <circle class="ring-bg" cx="60" cy="60" r="50"/>
+                <circle id="ringFg" class="ring-fg" cx="60" cy="60" r="50"/>
+              </svg>
+              <div class="ring-c">
+                <b id="ringPct">0%</b>
+                <span>总体进度</span>
+              </div>
+            </div>
+            <div class="stat-rows">
+              <div class="srow">
+                <span class="si blue"><svg class="ico"><use href="#i-book"/></svg></span>
+                <div class="s-txt"><div class="s-line">已掌握 <b id="stMastered">0</b><span> 个知识点</span></div>
+                <div class="s-bar"><i id="barMastered" class="fill blue"></i></div></div>
+              </div>
+              <div class="srow">
+                <span class="si cyan"><svg class="ico"><use href="#i-trend"/></svg></span>
+                <div class="s-txt"><div class="s-line">待学习 <b id="stFresh">0</b><span> 个知识点</span></div>
+                <div class="s-bar"><i id="barFresh" class="fill cyan"></i></div></div>
+              </div>
+              <div class="srow">
+                <span class="si purple"><svg class="ico"><use href="#i-refresh"/></svg></span>
+                <div class="s-txt"><div class="s-line">待复习 <b id="stDue">0</b><span> 个知识点</span></div>
+                <div class="s-bar"><i id="barDue" class="fill purple"></i></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="p-head"><span class="p-ico"><svg class="ico"><use href="#i-trend"/></svg></span>学习趋势分析
+            <span class="tabs" id="trendTabs">
+              <button class="tab active" data-days="7">近7天</button>
+              <button class="tab" data-days="30">近30天</button>
+              <button class="tab" data-days="0">全部</button>
+            </span>
+          </div>
+          <div class="chart-wrap">
+            <div class="legend"><span class="lg"><i class="dot c1"></i>每日复习次数</span></div>
+            <svg id="trendSvg" viewBox="0 0 640 210" preserveAspectRatio="none"></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- 待学习 / 立方体 / 待复习 -->
+      <section class="row row3">
+        <div class="panel">
+          <div class="p-head"><span class="p-ico"><svg class="ico"><use href="#i-book"/></svg></span>待学习的知识点
+            <a class="p-more" href="/review">查看全部 <i>›</i></a>
+          </div>
+          <div class="list" id="learnList"><div class="l-empty">暂无新知识点</div></div>
+        </div>
+        <div class="cube-wrap">
+          <img class="cube-img" src="/picture/cube.png" alt="知识立方体">
+          <canvas id="cubeFx" width="340" height="240"></canvas>
+          <div class="cube-cap">—— 学习是通往未来的钥匙 ——</div>
+        </div>
+        <div class="panel">
+          <div class="p-head"><span class="p-ico"><svg class="ico"><use href="#i-refresh"/></svg></span>待复习的知识点
+            <a class="p-more" href="/review">查看全部 <i>›</i></a>
+          </div>
+          <div class="list" id="reviewList"><div class="l-empty">暂无到期复习</div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<div id="toast"></div>
+<script src="/static/home.js"></script>
+</body>
+</html>

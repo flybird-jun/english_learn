@@ -1,0 +1,11 @@
+# 智学引擎 (main.py) 依赖清单
+# 建议安装在工程虚拟环境:  python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+# 未安装依赖直接运行时, Python 会抛 ImportError 提示缺失模块。
+# 网络不稳时加镜像:  -i https://mirrors.aliyun.com/pypi/simple/
+# 语音识别与朗读由浏览器 Web Speech API 提供, 无 Python 音频依赖;
+# 考试作答为 JSON, 不再用 multipart 表单上传。
+
+fastapi
+uvicorn[standard]
+httpx
+fsrs[optimizer]         # FSRS-6 调度 + 内置 Optimizer (按 review_logs 训练权重, 依赖 torch)
